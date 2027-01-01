@@ -1,125 +1,66 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <!-- Navigation Bar -->
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="canonical" href="https://karthikeyasa.github.io/portfolio-website/" />
+    <meta name="theme-color" content="#060b1a" />
 
-    <nav class="navbar">
-        <h2 class="logo">My Portfolio</h2>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+    <title>Karthikeya S Arun — B.Tech CSE Student | Web Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Karthikeya S Arun, a second-year B.Tech Computer Science and Engineering student at Amrita Vishwa Vidyapeetham, Amritapuri, building full-stack web apps, REST APIs, database systems, and AI API integrations."
+    />
 
-    <!-- Home Section -->
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://karthikeyasa.github.io/portfolio-website/" />
+    <meta property="og:title" content="Karthikeya S Arun — B.Tech CSE Student | Web Developer" />
+    <meta
+      property="og:description"
+      content="Explore projects including Sahayak (AI-Powered Government Benefit Finder) and a full-stack School Management System, plus skills, hackathons, and contact details."
+    />
+    <meta property="og:image" content="https://karthikeyasa.github.io/portfolio-website/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Karthikeya S Arun — B.Tech CSE Student | Web Developer portfolio card" />
 
-    <section id="home" class="home">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://karthikeyasa.github.io/portfolio-website/" />
+    <meta name="twitter:title" content="Karthikeya S Arun — B.Tech CSE Student | Web Developer" />
+    <meta
+      name="twitter:description"
+      content="Second-year B.Tech CSE student at Amrita Vishwa Vidyapeetham, Amritapuri. Web apps, REST APIs, PostgreSQL, and AI API integration."
+    />
+    <meta name="twitter:image" content="https://karthikeyasa.github.io/portfolio-website/og-image.png" />
 
-        <div class="home-text">
-            <h1>Hello, I'm Karthikeya</h1>
-            <p>Computer Science Engineering Student</p>
-        </div>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-        <div class="home-image">
-            <img src="images/pic.png" alt="profile">
-        </div>
-
-    </section>
-
-
-    <!-- About Section -->
-
-    <section id="about" class="about">
-
-        <h2>About Me</h2>
-
-        <p>
-            I am a Computer Science Engineering student interested in programming,
-            web development, and software design. This portfolio
-            showcases my projects and skills.
-        </p>
-
-    </section>
-
-    <!-- Skills Section -->
-
-    <section class="skills">
-
-        <h2>My Skills</h2>
-
-        <div class="skills-container">
-
-            <div class="skill">HTML</div>
-            <div class="skill">CSS</div>
-            <div class="skill">Python</div>
-            <div class="skill">Java</div>
-            <div class="skill">Git</div>
-
-        </div>
-        
-    </section>
-
-    <!-- Project Preview -->
-
-    <section class="projects">
-
-        <h2>My Projects</h2>
-
-        <div class="project-container">
-
-            <div class="project">
-                <img src="images/ptf-img.png">
-                <h3>Portfolio Website</h3>
-                <p>Personal portfolio built using HTML and CSS.</p>
-            </div>
-
-            <div class="project">
-                <img src="images/xor-img.png">
-                <h3>Python XOR Program</h3>
-                <p>Program to find XOR pairs in a list.</p>
-            </div>
-
-            <div class="project">
-                <img src="images/lib-img.png">
-                <h3>Java Library System</h3>
-                <p>Basic library management system in Java.</p>
-            </div>
-
-        </div>
-
-        <a href="projects.html" class="btn">View All Projects</a>
-
-    </section>
-
-
-    <!-- Contact -->
-
-    <section id="contact" class="contact">
-
-        <h2>Contact Me</h2>
-
-        <p>Email: <a href="mailto:am.sc.u4cse25326@am.students.amrita.edu" target="_blank">am.sc.u4cse25326@am.students.amrita.edu</a></p>
-        <p>LinkedIn: <a href="https://www.linkedin.com/in/karthikeya-s-arun-185148380/" target="_blank">View my LinkedIn</a></p>
-        <p>GitHub: <a href="https://github.com/karthi-21-glh" target="_blank">View my GitHub</a></p>
-
-    </section>
-
-
-    <!-- Footer -->
-
-    <footer>
-
-        <p>© 2026 Karthikeya</p>
-
-    </footer>
-
-</body>
+    <!-- Prevent theme flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ksa-theme');
+          var theme = saved === 'light' ? 'light' : 'dark';
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.classList.toggle('light', theme === 'light');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#060b1a' : '#f4f7fc');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

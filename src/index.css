@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f4f7fc;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #eaf0fa;
+  --bg-glass: rgba(244, 247, 252, 0.92);
+  --border: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.2);
+  --text: #0b1426;
+  --text-muted: #40506e;
+  --text-soft: #596986;
+  --accent-violet: #6d28d9;
+  --accent-violet-soft: rgba(109, 40, 217, 0.1);
+  --accent-cyan: #0e7490;
+  --accent-cyan-bright: #0891b2;
+  --accent-cyan-soft: rgba(8, 145, 178, 0.1);
+  --shadow-card: 0 18px 42px -24px rgba(15, 23, 42, 0.2);
+  --shadow-glow: 0 0 0 1px rgba(109, 40, 217, 0.16), 0 16px 36px -18px rgba(8, 145, 178, 0.24);
+  --grid-line: rgba(15, 23, 42, 0.045);
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg: #060b1a;
+  --bg-elevated: #0c1428;
+  --bg-subtle: #111c36;
+  --bg-glass: rgba(6, 11, 26, 0.9);
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --text: #eef3ff;
+  --text-muted: #b0c0de;
+  --text-soft: #8fa3c7;
+  --accent-violet: #a78bfa;
+  --accent-violet-soft: rgba(139, 92, 246, 0.16);
+  --accent-cyan: #22d3ee;
+  --accent-cyan-bright: #67e8f9;
+  --accent-cyan-soft: rgba(34, 211, 238, 0.14);
+  --shadow-card: 0 24px 60px -30px rgba(0, 0, 0, 0.72);
+  --shadow-glow: 0 0 0 1px rgba(139, 92, 246, 0.28), 0 20px 50px -22px rgba(34, 211, 238, 0.22);
+  --grid-line: rgba(148, 163, 184, 0.045);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.bg-surface {
+  background-color: var(--bg-elevated);
+}
+
+.bg-subtle {
+  background-color: var(--bg-subtle);
+}
+
+.bg-glass {
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.border-line {
+  border-color: var(--border);
+}
+
+.text-primary {
+  color: var(--text);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-soft {
+  color: var(--text-soft);
+}
+
+.accent-gradient-text {
+  background: linear-gradient(120deg, var(--accent-cyan) 0%, var(--accent-violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.accent-gradient-bg {
+  background: linear-gradient(120deg, #06b6d4 0%, #7c3aed 100%);
+}
+
+.card-surface {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+}
+
+/* Custom scrollbar (subtle) */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-violet);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
