@@ -17,6 +17,7 @@ export interface ProjectItem {
   badge: string
   featured?: boolean
   attributionNote?: string
+  role?: string
   problemSolved: string
   description: string
   keyFeatures: string[]
@@ -31,6 +32,7 @@ export interface CertificateItem {
   id: string
   type: 'Certificate of Participation' | 'Certificate of Completion'
   title: string
+  date: string
   category: 'Hackathon' | 'Workshop'
   organizer: string
 }
@@ -58,8 +60,7 @@ export const portfolio = {
   heroSummary:
     'Second-year B.Tech Computer Science and Engineering student building full-stack web applications, REST APIs, relational database systems, and AI API integrations.',
   aboutParagraphs: [
-    'Second-year B.Tech Computer Science and Engineering student at Amrita Vishwa Vidyapeetham, Amritapuri, with hands-on experience in web application development, REST APIs, database design and AI API integration through academic and hackathon projects.',
-    'Interested in software development and continuously improving technical and problem-solving skills.',
+    'I like building web applications that solve practical problems, from finding government schemes to managing school records. Deploying these projects taught me that code which works locally still needs careful setup of database connections, API addresses and CORS. I want to get better at backend development, database design and AI integration.',
   ],
   quickFacts: [
     { label: 'Program', value: 'B.Tech in Computer Science & Engineering' },
@@ -122,6 +123,7 @@ export const portfolio = {
       subtitle: 'AI-Powered Government Benefit Finder',
       badge: 'Featured Project',
       featured: true,
+      role: 'My role: I built the application, connecting the React frontend, Express backend, Gemini-based profile extraction and scheme matching, and deployed it.',
       problemSolved:
         'Finding relevant government welfare schemes is difficult because eligibility rules, required documents, and portals are scattered across sources. Sahayak lets users describe their situation in plain language and guides them to potential matches, supporting documents, and official links. Results are informational potential matches, not final eligibility decisions.',
       description:
@@ -167,6 +169,7 @@ export const portfolio = {
       badge: 'Team DBMS project',
       attributionNote:
         'Built as a team DBMS project (S3 B.Tech CSE, Amrita School of Computing, Amritapuri) with Ganga J and Harshita Sanka.',
+      role: 'My role: I built most of the application, including the PostgreSQL schema, REST APIs, frontend integration and deployment.',
       problemSolved:
         'Replaces fragmented academic record-keeping with one browser-based portal offering separate administrator and teacher workflows for students, classes, subjects, timetables, marks, attendance, announcements, and reports backed by PostgreSQL.',
       description:
@@ -211,27 +214,31 @@ export const portfolio = {
       id: 'adobe-hackathon',
       type: 'Certificate of Participation',
       title: 'Adobe Hackathon',
+      date: 'September 2026',
       category: 'Hackathon',
       organizer: 'Adobe',
-    },
-    {
-      id: 'nitrostack-hackathon',
-      type: 'Certificate of Participation',
-      title: 'NitroStack Hackathon',
-      category: 'Hackathon',
-      organizer: 'NitroStack',
     },
     {
       id: 'decodep-hackday',
       type: 'Certificate of Participation',
       title: 'Decodep HackDay 1.0',
+      date: 'September 2026',
       category: 'Hackathon',
       organizer: 'Decodep',
+    },
+    {
+      id: 'nitrostack-hackathon',
+      type: 'Certificate of Participation',
+      title: 'NitroStack Hackathon',
+      date: 'July 2026',
+      category: 'Hackathon',
+      organizer: 'NitroStack',
     },
     {
       id: 'bios-hardware-workshop',
       type: 'Certificate of Completion',
       title: 'BI0S Hardware Workshop',
+      date: 'July 2025',
       category: 'Workshop',
       organizer: 'bi0s',
     },
@@ -239,6 +246,7 @@ export const portfolio = {
       id: 'bishop-jerome-iot-workshop',
       type: 'Certificate of Participation',
       title: 'Bishop Jerome Institute IoT Workshop',
+      date: 'May 2025',
       category: 'Workshop',
       organizer: 'Bishop Jerome Institute',
     },

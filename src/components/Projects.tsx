@@ -222,6 +222,12 @@ function ProjectCard({
                 </p>
               )}
 
+              {project.role && (
+                <p className="mt-3 text-sm leading-relaxed text-primary/90">
+                  {project.role}
+                </p>
+              )}
+
               <div className="mt-5 space-y-2">
                 <h4 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-soft">
                   Problem Solved

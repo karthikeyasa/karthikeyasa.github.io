@@ -77,17 +77,22 @@ export function Timeline() {
                   </span>
 
                   <article className="card-surface rounded-2xl p-5 transition hover:border-[var(--accent-cyan)]/40 sm:p-6">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold ${
-                          isHackathon
-                            ? 'bg-[var(--accent-cyan-soft)] text-[var(--accent-cyan)]'
-                            : 'bg-[var(--accent-violet-soft)] text-[var(--accent-violet)]'
-                        }`}
-                      >
-                        {cert.category}
-                      </span>
-                      <span className="font-mono text-[11px] text-soft">{cert.type}</span>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold ${
+                            isHackathon
+                              ? 'bg-[var(--accent-cyan-soft)] text-[var(--accent-cyan)]'
+                              : 'bg-[var(--accent-violet-soft)] text-[var(--accent-violet)]'
+                          }`}
+                        >
+                          {cert.category}
+                        </span>
+                        <span className="font-mono text-[11px] text-soft">{cert.type}</span>
+                      </div>
+                      <time className="font-mono text-[11px] font-medium text-soft">
+                        {cert.date}
+                      </time>
                     </div>
 
                     <h3 className="mt-2.5 font-display text-lg font-bold text-primary sm:text-xl">
