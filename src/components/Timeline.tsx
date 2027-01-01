@@ -91,10 +91,8 @@ export function Timeline() {
                     </div>
 
                     <h3 className="mt-2.5 font-display text-lg font-bold text-primary sm:text-xl">
-                      {cert.fullLabel}
+                      {cert.title}
                     </h3>
-
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{cert.summary}</p>
                   </article>
                 </motion.li>
               )

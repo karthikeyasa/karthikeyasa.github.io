@@ -31,10 +31,8 @@ export interface CertificateItem {
   id: string
   type: 'Certificate of Participation' | 'Certificate of Completion'
   title: string
-  fullLabel: string
   category: 'Hackathon' | 'Workshop'
   organizer: string
-  summary: string
 }
 
 export function withBase(path: string): string {
@@ -213,46 +211,36 @@ export const portfolio = {
       id: 'adobe-hackathon',
       type: 'Certificate of Participation',
       title: 'Adobe Hackathon',
-      fullLabel: 'Certificate of Participation: Adobe Hackathon',
       category: 'Hackathon',
       organizer: 'Adobe',
-      summary: 'Participated in the Adobe Hackathon, collaborating on problem solving and building under hackathon constraints.',
     },
     {
       id: 'nitrostack-hackathon',
       type: 'Certificate of Participation',
       title: 'NitroStack Hackathon',
-      fullLabel: 'Certificate of Participation: NitroStack Hackathon',
       category: 'Hackathon',
       organizer: 'NitroStack',
-      summary: 'Participated in the NitroStack Hackathon, applying full-stack web development and rapid prototyping skills.',
     },
     {
       id: 'decodep-hackday',
       type: 'Certificate of Participation',
       title: 'Decodep HackDay 1.0',
-      fullLabel: 'Certificate of Participation: Decodep HackDay 1.0',
       category: 'Hackathon',
       organizer: 'Decodep',
-      summary: 'Participated in Decodep HackDay 1.0, developing and presenting solutions in a time-boxed team environment.',
     },
     {
       id: 'bios-hardware-workshop',
       type: 'Certificate of Completion',
       title: 'BI0S Hardware Workshop',
-      fullLabel: 'Certificate of Completion: BI0S Hardware Workshop',
       category: 'Workshop',
       organizer: 'bi0s',
-      summary: 'Completed the hands-on BI0S Hardware Workshop exploring foundational hardware concepts and guided lab exercises.',
     },
     {
       id: 'bishop-jerome-iot-workshop',
       type: 'Certificate of Participation',
       title: 'Bishop Jerome Institute IoT Workshop',
-      fullLabel: 'Certificate of Participation: Bishop Jerome Institute IoT Workshop',
       category: 'Workshop',
       organizer: 'Bishop Jerome Institute',
-      summary: 'Participated in the Bishop Jerome Institute IoT Workshop covering connected device fundamentals and practical sessions.',
     },
   ] satisfies CertificateItem[],
 } as const

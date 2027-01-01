@@ -86,13 +86,17 @@ export function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="focus-ring inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-xs font-semibold text-primary transition hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)] cursor-pointer"
+                  className={`focus-ring inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition cursor-pointer ${
+                    copied
+                      ? 'border-emerald-500/60 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                      : 'border-line bg-surface text-primary hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)]'
+                  }`}
                   aria-label="Copy email address"
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
-                      Copied
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                      Copied!
                     </>
                   ) : (
                     <>

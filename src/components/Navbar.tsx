@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Download, Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { portfolio } from '../data/portfolio'
+import { useReducedMotionPref } from '../hooks/useReducedMotionPref'
 import type { Theme } from '../hooks/useTheme'
 import { ThemeToggle } from './ThemeToggle'
 
@@ -14,6 +15,20 @@ interface NavbarProps {
 export function Navbar({ theme, onToggleTheme, resumeAvailable }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const prefersReduced = useReducedMotionPref()
+
+  const handleMobileNavClick = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    event.preventDefault()
+    setMenuOpen(false)
+    const delay = prefersReduced ? 0 : 220
+    window.setTimeout(() => {
+      const target = document.querySelector(href)
+      if (target) {
+        target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' })
+        window.history.replaceState(null, '', href)
+      }
+    }, delay)
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18)
@@ -109,7 +124,7 @@ export function Navbar({ theme, onToggleTheme, resumeAvailable }: NavbarProps) {
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={(event) => handleMobileNavClick(event, link.href)}
                   className="focus-ring rounded-xl px-4 py-3 text-base font-medium text-primary transition hover:bg-subtle"
                 >
                   {link.label}
